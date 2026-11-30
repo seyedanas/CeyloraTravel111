@@ -114,7 +114,7 @@ export const HOTEL_ELLA_JUNGLE_ECO_VILLAS_IMAGE = hotelEllaJungleEcoVillasImg;
 
 // Kitulgala Adventures Images
 import kitulgalaAtvImg from '../assets/images/kitulgala_atv_adventure.jpg';
-import kitulgalaWhiteWaterRaftingImg from '../assets/images/kitulgala_rafting_rapids_1796017081175.jpg';
+const kitulgalaWhiteWaterRaftingImg = '/assets/aistudio/Thrilling_Whitewater_Rafting_Adventure_dfa74e47.png';
 import kitulgalaRainforestTrekkingImg from '../assets/images/kitulgala_rainforest_trekking.jpg';
 import kitulgalaConfidenceDeepJumpImg from '../assets/images/kitulgala_confidence_deep_jump.jpg';
 import kitulgalaCanyoningSlidingImg from '../assets/images/kitulgala_canyoning_sliding.jpg';
