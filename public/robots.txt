@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ceyloratravel111-public.vercel.app/sitemap.xml
+Sitemap: https://ceyloratravel111.vercel.app/sitemap.xml

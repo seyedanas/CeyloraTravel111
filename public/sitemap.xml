@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ceyloratravel111-public.vercel.app/</loc>
+    <loc>https://ceyloratravel111.vercel.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ceyloratravel111-public.vercel.app/explore-sri-lanka</loc>
+    <loc>https://ceyloratravel111.vercel.app/explore-sri-lanka</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ceyloratravel111-public.vercel.app/hotels-villas</loc>
+    <loc>https://ceyloratravel111.vercel.app/hotels-villas</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ceyloratravel111-public.vercel.app/tours-experiences</loc>
+    <loc>https://ceyloratravel111.vercel.app/tours-experiences</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ceyloratravel111-public.vercel.app/private-transport</loc>
+    <loc>https://ceyloratravel111.vercel.app/private-transport</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ceyloratravel111-public.vercel.app/about</loc>
+    <loc>https://ceyloratravel111.vercel.app/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://ceyloratravel111-public.vercel.app/contact</loc>
+    <loc>https://ceyloratravel111.vercel.app/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
