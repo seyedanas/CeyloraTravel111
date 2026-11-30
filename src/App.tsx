@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { TrustValueStrip } from './components/TrustValueStrip';
@@ -18,11 +18,27 @@ import { ContactScreen } from './components/screens/ContactScreen';
 import { BookingModal } from './components/BookingModal';
 import { ExperienceDetailModal } from './components/ExperienceDetailModal';
 import { SearchModal } from './components/SearchModal';
-import { CurrencyCode, ScreenId, ExperienceItem, HotelItem, ActiveTab } from './types/travel';
+import { ReviewsSection } from './components/ReviewsSection';
+import { ReviewModal } from './components/ReviewModal';
+import { TravelFaqSection } from './components/TravelFaqSection';
+import { CurrencyCode, ScreenId, ExperienceItem, HotelItem, ActiveTab, ReviewItem } from './types/travel';
 import { getWhatsAppUrl, CEYLORA_WHATSAPP_DISPLAY } from './data/travelData';
+import {
+  loadStoredReviews,
+  saveStoredReviews,
+  loadHelpfulIds,
+  saveHelpfulIds,
+} from './data/reviewsData';
+import {
+  SCREEN_SEO,
+  applyDynamicSeo,
+  getScreenFromPathname,
+} from './utils/seo';
 
 export default function App() {
-  const [activeScreen, setActiveScreen] = useState<ScreenId>('home');
+  const [activeScreen, setActiveScreen] = useState<ScreenId>(() =>
+    typeof window !== 'undefined' ? getScreenFromPathname(window.location.pathname) : 'home'
+  );
   const [currency, setCurrency] = useState<CurrencyCode>('LKR');
 
   // Modals state
@@ -33,11 +49,39 @@ export default function App() {
   const [selectedExperience, setSelectedExperience] = useState<ExperienceItem | null>(null);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
 
+  // Traveler reviews state
+  const [reviews, setReviews] = useState<ReviewItem[]>(() => loadStoredReviews());
+  const [helpfulIds, setHelpfulIds] = useState<string[]>(() => loadHelpfulIds());
+  const [reviewModalOpen, setReviewModalOpen] = useState(false);
+  const [editingReview, setEditingReview] = useState<ReviewItem | null>(null);
+  const [highlightedReviewId, setHighlightedReviewId] = useState<string | null>(null);
+
   const navigateTo = (screen: ScreenId) => {
     setSelectedExperience(null);
     setActiveScreen(screen);
+    const nextPath = SCREEN_SEO[screen]?.path || '/';
+    if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
+      window.history.pushState({ screen }, '', nextPath);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setSelectedExperience(null);
+      setActiveScreen(getScreenFromPathname(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    applyDynamicSeo({
+      screen: activeScreen,
+      selectedExperience,
+      reviews,
+    });
+  }, [activeScreen, selectedExperience, reviews]);
 
   const handleHeroSearch = (params: {
     tab: ActiveTab;
@@ -73,6 +117,77 @@ export default function App() {
     handleOpenBooking(category, placeName);
   };
 
+  const handleOpenAddReview = () => {
+    setEditingReview(null);
+    setReviewModalOpen(true);
+  };
+
+  const handleEditReview = (review: ReviewItem) => {
+    setEditingReview(review);
+    setReviewModalOpen(true);
+  };
+
+  const handleSubmitReview = (review: ReviewItem, isEdit: boolean) => {
+    setReviews((prev) => {
+      const next = isEdit
+        ? prev.map((item) => (item.id === review.id ? review : item))
+        : [review, ...prev];
+      saveStoredReviews(next);
+      return next;
+    });
+    setHighlightedReviewId(review.id);
+  };
+
+  const handleDeleteReview = (reviewId: string) => {
+    setReviews((prev) => {
+      const next = prev.filter((item) => item.id !== reviewId);
+      saveStoredReviews(next);
+      return next;
+    });
+    if (highlightedReviewId === reviewId) {
+      setHighlightedReviewId(null);
+    }
+  };
+
+  const handleToggleHelpful = (reviewId: string) => {
+    const alreadyHelpful = helpfulIds.includes(reviewId);
+    const nextHelpfulIds = alreadyHelpful
+      ? helpfulIds.filter((id) => id !== reviewId)
+      : [...helpfulIds, reviewId];
+
+    setHelpfulIds(nextHelpfulIds);
+    saveHelpfulIds(nextHelpfulIds);
+
+    setReviews((prev) => {
+      const next = prev.map((item) =>
+        item.id === reviewId
+          ? {
+              ...item,
+              helpfulCount: Math.max(0, item.helpfulCount + (alreadyHelpful ? -1 : 1)),
+            }
+          : item
+      );
+      saveStoredReviews(next);
+      return next;
+    });
+  };
+
+  const handleViewPublishedReview = (reviewId: string) => {
+    setHighlightedReviewId(reviewId);
+    if (activeScreen !== 'home') {
+      setActiveScreen('home');
+      if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+        window.history.pushState({ screen: 'home' }, '', '/');
+      }
+    }
+    window.setTimeout(() => {
+      const el = document.getElementById('traveler-reviews-section');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 100);
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-gray-800 font-sans">
       {/* Universal Header with Navigation, Socials, Currency Selector */}
@@ -83,6 +198,7 @@ export default function App() {
         onCurrencyChange={setCurrency}
         onOpenBookingModal={() => handleOpenBooking('Custom Travel Package', 'Tailor-Made Sri Lanka Tour')}
         onOpenSearchModal={() => setSearchModalOpen(true)}
+        onOpenReviewModal={handleOpenAddReview}
       />
 
       {/* Main Content Area based on Active Screen */}
@@ -103,6 +219,25 @@ export default function App() {
               onNavigate={navigateTo}
               onSelectExperience={(exp) => setSelectedExperience(exp)}
               onBookPlace={handleBookPlace}
+            />
+
+            {/* Traveler Reviews & Add Review Dashboard Section */}
+            <ReviewsSection
+              reviews={reviews}
+              helpfulIds={helpfulIds}
+              highlightedReviewId={highlightedReviewId}
+              onOpenAddReview={handleOpenAddReview}
+              onEditReview={handleEditReview}
+              onDeleteReview={handleDeleteReview}
+              onToggleHelpful={handleToggleHelpful}
+            />
+
+            {/* Sri Lanka Travel FAQ Section (matches FAQPage Schema) */}
+            <TravelFaqSection
+              onNavigate={navigateTo}
+              onOpenBookingModal={() =>
+                handleOpenBooking('Custom Travel Package', 'Tailor-Made Sri Lanka Tour')
+              }
             />
           </>
         )}
@@ -186,6 +321,18 @@ export default function App() {
         onSelectExperience={(exp) => setSelectedExperience(exp)}
         onSelectHotel={handleBookHotel}
         onNavigate={navigateTo}
+      />
+
+      {/* Interactive Add / Edit Review Modal */}
+      <ReviewModal
+        isOpen={reviewModalOpen}
+        onClose={() => {
+          setReviewModalOpen(false);
+          setEditingReview(null);
+        }}
+        onSubmitReview={handleSubmitReview}
+        editingReview={editingReview}
+        onViewPublishedReview={handleViewPublishedReview}
       />
 
       {/* Floating WhatsApp Quick Connect Button */}

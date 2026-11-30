@@ -1,4 +1,5 @@
 import { ExperienceItem, HotelItem, TransportVehicle, AirportRoute } from '../types/travel';
+import heroNineArchTrainHdImg from '../assets/images/hero_nine_arch_train_hd_1796018754328.jpg';
 import colomboLotusImg from '../assets/images/colombo_city_lotus_1791902829495.jpg';
 import kitulgalaRaftingImg from '../assets/images/kitulgala_river_rafting_1791902829660.jpg';
 import sinharajaWaterfallImg from '../assets/images/sinharaja_waterfall_paradise_1791902831700.jpg';
@@ -98,7 +99,7 @@ import hotelBentotaTropicalResortImg from '../assets/images/hotel_bentota_tropic
 import hotelKandyHillsideResortImg from '../assets/images/hotel_kandy_hillside_resort.jpg';
 import hotelGalleSunsetPanoramaImg from '../assets/images/hotel_galle_sunset_panorama.jpg';
 import hotelNuwaraEliyaCottagesImg from '../assets/images/hotel_nuwara_eliya_cottages.jpg';
-import hotelClifftopOceanVillasImg from '../assets/images/hotel_clifftop_ocean_villas.jpg';
+import hotelClifftopOceanVillasImg from '../assets/images/cape_weligama_clear_1796016702532.jpg';
 import hotelEllaJungleEcoVillasImg from '../assets/images/hotel_ella_jungle_eco_villas.jpg';
 
 export const HOTEL_COLOMBO_OCEAN_POOL_IMAGE = hotelColomboOceanPoolImg;
@@ -113,7 +114,7 @@ export const HOTEL_ELLA_JUNGLE_ECO_VILLAS_IMAGE = hotelEllaJungleEcoVillasImg;
 
 // Kitulgala Adventures Images
 import kitulgalaAtvImg from '../assets/images/kitulgala_atv_adventure.jpg';
-import kitulgalaWhiteWaterRaftingImg from '../assets/images/kitulgala_white_water_rafting.jpg';
+import kitulgalaWhiteWaterRaftingImg from '../assets/images/kitulgala_rafting_rapids_1796017081175.jpg';
 import kitulgalaRainforestTrekkingImg from '../assets/images/kitulgala_rainforest_trekking.jpg';
 import kitulgalaConfidenceDeepJumpImg from '../assets/images/kitulgala_confidence_deep_jump.jpg';
 import kitulgalaCanyoningSlidingImg from '../assets/images/kitulgala_canyoning_sliding.jpg';
@@ -191,7 +192,7 @@ export const SAFARI_ELEPHANT_GREETING_IMAGE = safariElephantGreetingImg;
 export const SAFARI_JUNGLE_HERD_IMAGE = safariJungleHerdImg;
 export const SAFARI_GROUP_EXPEDITION_IMAGE = safariGroupExpeditionImg;
 
-export const CEYLORA_BRAND_LOGO = '/assets/aistudio/WhatsApp_Image_2026-10-25_at_00.33.34_d1cc06dc.jpeg';
+export const CEYLORA_BRAND_LOGO = '/assets/aistudio/ceylora_logo_transparent.png';
 export const COLOMBO_LOTUS_IMAGE = colomboLotusImg;
 export const KITULGALA_RAFTING_IMAGE = kitulgalaRaftingImg;
 export const SINHARAJA_WATERFALL_IMAGE = sinharajaWaterfallImg;
@@ -208,7 +209,7 @@ export const CEYLORA_PRIUS_IMAGE = vehicleToyotaPriusImg;
 export const CEYLORA_MINIBUS_IMAGE = vehicleToyotaHiaceImg;
 export const CEYLORA_COACH_BUS_IMAGE = vehicleLuxuryBusImg;
 
-export const HERO_IMAGE = '/assets/aistudio/Blue_Train_Through_Misty_Jungle__1__ac040660.jpg';
+export const HERO_IMAGE = heroNineArchTrainHdImg;
 
 export const CHAUFFEUR_VAN_IMAGE = vehicleToyotaHiaceImg;
 

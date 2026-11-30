@@ -38,11 +38,11 @@ export const AboutScreen: React.FC<AboutScreenProps> = ({ onNavigate, onOpenBook
               />
             </div>
             <div className="absolute -bottom-6 -right-6 bg-white p-4 sm:p-5 rounded-2xl shadow-xl border border-gray-100 max-w-xs hidden sm:flex items-center gap-3.5">
-              <div className="w-16 h-16 rounded-xl overflow-hidden border border-[#c49a56]/40 flex-shrink-0 bg-white shadow-sm flex items-center justify-center">
+              <div className="w-16 h-16 rounded-xl overflow-hidden border border-[#c49a56]/40 flex-shrink-0 bg-[#faf7f2] p-1.5 shadow-sm flex items-center justify-center">
                 <img
                   src={CEYLORA_BRAND_LOGO}
                   alt="Official Ceylora Travels Seal"
-                  className="w-full h-full object-contain scale-125"
+                  className="w-full h-full object-contain"
                   referrerPolicy="no-referrer"
                 />
               </div>

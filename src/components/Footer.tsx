@@ -6,6 +6,7 @@ import {
   DEFAULT_WHATSAPP_MESSAGE,
   getWhatsAppUrl,
 } from '../data/travelData';
+import { SCREEN_SEO } from '../utils/seo';
 
 interface FooterProps {
   onNavigate: (screen: ScreenId) => void;
@@ -23,11 +24,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBookingModal }
               className="inline-block mb-5 cursor-pointer group"
               onClick={() => onNavigate('home')}
             >
-              <div className="relative w-40 h-28 rounded-2xl overflow-hidden shadow-md border border-[#c49a56]/40 bg-white flex items-center justify-center group-hover:border-[#c49a56] transition-all">
+              <div className="relative w-40 h-28 rounded-2xl overflow-hidden shadow-md border border-[#c49a56]/40 bg-[#faf7f2] p-2.5 flex items-center justify-center group-hover:border-[#c49a56] transition-all">
                 <img
                   src={CEYLORA_BRAND_LOGO}
                   alt="Ceylora Travels - Discover the Soul of Sri Lanka"
-                  className="w-full h-full object-contain scale-[1.32]"
+                  className="w-full h-full object-contain"
                   referrerPolicy="no-referrer"
                 />
               </div>
@@ -72,118 +73,68 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBookingModal }
           </div>
 
           {/* Footer Column 2: Quick Links */}
-          <div>
+          <nav aria-label="Footer Quick Links">
             <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
               Quick Links
             </h4>
             <ul className="space-y-2.5 text-xs text-gray-400">
-              <li>
-                <button
-                  onClick={() => onNavigate('home')}
-                  className="hover:text-white transition-colors text-left"
-                >
-                  Home
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('explore')}
-                  className="hover:text-white transition-colors text-left"
-                >
-                  Explore Sri Lanka
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('hotels')}
-                  className="hover:text-white transition-colors text-left"
-                >
-                  Hotels &amp; Villas
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('tours')}
-                  className="hover:text-white transition-colors text-left"
-                >
-                  Tours &amp; Itineraries
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('transport')}
-                  className="hover:text-white transition-colors text-left"
-                >
-                  Private Vehicles
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('about')}
-                  className="hover:text-white transition-colors text-left"
-                >
-                  About Ceylora
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('contact')}
-                  className="hover:text-white transition-colors text-left"
-                >
-                  Contact Us
-                </button>
-              </li>
+              {(
+                [
+                  { id: 'home', label: 'Home' },
+                  { id: 'explore', label: 'Explore Sri Lanka' },
+                  { id: 'hotels', label: 'Hotels & Villas' },
+                  { id: 'tours', label: 'Tours & Itineraries' },
+                  { id: 'transport', label: 'Private Vehicles' },
+                  { id: 'about', label: 'About Ceylora' },
+                  { id: 'contact', label: 'Contact Us' },
+                ] as { id: ScreenId; label: string }[]
+              ).map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={SCREEN_SEO[link.id].path}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(link.id);
+                    }}
+                    className="hover:text-white transition-colors text-left"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Footer Column 3: Top Experiences */}
-          <div>
+          <nav aria-label="Top Sri Lanka Experiences">
             <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
               Top Experiences
             </h4>
             <ul className="space-y-2.5 text-xs text-gray-400">
-              <li>
-                <button
-                  onClick={() => onNavigate('tours')}
-                  className="hover:text-white transition-colors text-left"
-                >
-                  Yala Safari Excursion
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('tours')}
-                  className="hover:text-white transition-colors text-left"
-                >
-                  Ella Scenic Train Ride
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('tours')}
-                  className="hover:text-white transition-colors text-left"
-                >
-                  Mirissa Whale Watching
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('tours')}
-                  className="hover:text-white transition-colors text-left"
-                >
-                  Sigiriya Ancient Citadel
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('hotels')}
-                  className="hover:text-white transition-colors text-left"
-                >
-                  Southern Coast Beach Retreat
-                </button>
-              </li>
+              {(
+                [
+                  { id: 'tours', label: 'Yala Safari Excursion' },
+                  { id: 'tours', label: 'Ella Scenic Train Ride' },
+                  { id: 'tours', label: 'Mirissa Whale Watching' },
+                  { id: 'tours', label: 'Sigiriya Ancient Citadel' },
+                  { id: 'hotels', label: 'Southern Coast Beach Retreat' },
+                ] as { id: ScreenId; label: string }[]
+              ).map((expLink) => (
+                <li key={expLink.label}>
+                  <a
+                    href={SCREEN_SEO[expLink.id].path}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(expLink.id);
+                    }}
+                    className="hover:text-white transition-colors text-left"
+                  >
+                    {expLink.label}
+                  </a>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Footer Column 4: Contact & Office */}
           <div>
@@ -193,7 +144,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBookingModal }
             <ul className="space-y-3 text-xs text-gray-400">
               <li className="flex items-start gap-2.5">
                 <i className="fa-solid fa-location-dot text-[#b4853e] mt-0.5"></i>
-                <span>Matara, Srilanka</span>
+                <span>Matara, Sri Lanka</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <i className="fa-brands fa-whatsapp text-[#25D366] text-sm"></i>

@@ -6,7 +6,8 @@ import {
   DEFAULT_WHATSAPP_MESSAGE,
   getWhatsAppUrl,
 } from '../data/travelData';
-import { Search, Menu, X, ChevronDown, Mail } from 'lucide-react';
+import { Search, Menu, X, ChevronDown, Mail, Star } from 'lucide-react';
+import { SCREEN_SEO } from '../utils/seo';
 
 interface HeaderProps {
   activeScreen: ScreenId;
@@ -15,6 +16,7 @@ interface HeaderProps {
   onCurrencyChange: (curr: CurrencyCode) => void;
   onOpenBookingModal: (type?: string) => void;
   onOpenSearchModal: () => void;
+  onOpenReviewModal: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -24,6 +26,7 @@ export const Header: React.FC<HeaderProps> = ({
   onCurrencyChange,
   onOpenBookingModal,
   onOpenSearchModal,
+  onOpenReviewModal,
 }) => {
   const [currencyDropdownOpen, setCurrencyDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -162,28 +165,38 @@ export const Header: React.FC<HeaderProps> = ({
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-2 flex items-center justify-between gap-4">
           {/* Brand Logo */}
-          <button
-            onClick={() => onNavigate('home')}
+          <a
+            href={SCREEN_SEO.home.path}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('home');
+            }}
             className="flex items-center group text-left cursor-pointer transition-transform hover:scale-[1.02] flex-shrink-0"
+            aria-label="Ceylora Travels Home"
           >
-            <div className="relative h-16 sm:h-[82px] w-32 sm:w-40 overflow-hidden flex items-center justify-center bg-white">
+            <div className="relative h-14 sm:h-[72px] flex items-center justify-center">
               <img
                 src={CEYLORA_BRAND_LOGO}
                 alt="Ceylora Travels - Discover the Soul of Sri Lanka"
-                className="w-full h-full object-contain scale-[1.35] mix-blend-multiply"
+                className="h-full w-auto object-contain"
                 referrerPolicy="no-referrer"
               />
             </div>
-          </button>
+          </a>
 
           {/* Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-[14px] xl:text-[14.5px] font-medium text-gray-700 whitespace-nowrap">
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-5 xl:gap-7 text-[14px] xl:text-[14.5px] font-medium text-gray-700 whitespace-nowrap">
             {navItems.map((item) => {
               const isActive = activeScreen === item.id;
               return (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => onNavigate(item.id)}
+                  href={SCREEN_SEO[item.id].path}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(item.id);
+                  }}
                   className={`cursor-pointer pb-1 transition-colors whitespace-nowrap ${
                     isActive
                       ? 'text-[#0f2d25] font-semibold border-b-2 border-[#0f2d25]'
@@ -191,7 +204,7 @@ export const Header: React.FC<HeaderProps> = ({
                   }`}
                 >
                   {item.label}
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -205,6 +218,15 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
             >
               <Search className="w-5 h-5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenReviewModal}
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-md border border-[#0f2d25] text-[#0f2d25] hover:bg-[#0f2d25] hover:text-white text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap"
+            >
+              <Star className="w-3.5 h-3.5 text-[#a67b38] fill-[#a67b38]" />
+              <span>Add Review</span>
             </button>
 
             <button
@@ -245,6 +267,17 @@ export const Header: React.FC<HeaderProps> = ({
                   {item.label}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenReviewModal();
+                }}
+                className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border border-[#0f2d25] text-[#0f2d25] hover:bg-[#0f2d25] hover:text-white text-sm font-semibold transition-colors cursor-pointer"
+              >
+                <Star className="w-4 h-4 text-[#a67b38] fill-[#a67b38]" />
+                <span>Add Review</span>
+              </button>
               <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
                 <span className="text-xs text-gray-500">Connect on WhatsApp:</span>
                 <a

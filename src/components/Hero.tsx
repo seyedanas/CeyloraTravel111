@@ -20,9 +20,12 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       {/* Background Image with Gradient Overlay */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img
-          alt="Nine Arch Bridge Ella Sri Lanka"
+          alt="Nine Arch Bridge in Ella, Sri Lanka surrounded by lush hill-country tea plantations — Ceylora Travels"
           className="w-full h-full object-cover object-center duration-1000"
           src={HERO_IMAGE}
+          fetchPriority="high"
+          decoding="async"
+          referrerPolicy="no-referrer"
         />
         {/* Deep cinematic dark gradient overlay for text readability */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent"></div>
@@ -50,13 +53,14 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         </div>
 
         {/* Location Badge Bottom Right */}
-        <div
+        <button
+          type="button"
           onClick={() => onNavigate('tours')}
           className="cursor-pointer absolute bottom-4 right-4 sm:right-8 flex items-center gap-1.5 text-white/90 text-xs font-light bg-black/40 backdrop-blur-sm px-3.5 py-1.5 rounded-full hover:bg-black/60 transition-colors"
         >
           <MapPin className="w-3.5 h-3.5 text-[#b4853e]" />
           <span>Nine Arch Bridge, Ella</span>
-        </div>
+        </button>
       </div>
     </section>
   );

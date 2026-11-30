@@ -70,3 +70,37 @@ export interface AirportRoute {
   duration: string;
   priceLkr: number;
 }
+
+export type ReviewCategory =
+  | 'Hotels & Villas'
+  | 'Wildlife Safaris'
+  | 'Ella & Highlands'
+  | 'Cultural Tours'
+  | 'Beach & Coastal'
+  | 'Kitulgala Adventures'
+  | 'Private Transport';
+
+export type TravelerType = 'Solo' | 'Couple' | 'Family' | 'Friends' | 'Business';
+
+export interface ReviewItem {
+  id: string;
+  reviewerName: string;
+  reviewerLocation: string;
+  rating: number;
+  serviceRating?: number;
+  valueRating?: number;
+  experienceRating?: number;
+  category: ReviewCategory;
+  experienceName: string;
+  travelDate: string;
+  travelerType: TravelerType;
+  title: string;
+  comment: string;
+  wouldRecommend: boolean;
+  photos: string[];
+  createdAt: string;
+  helpfulCount: number;
+  isUserSubmitted?: boolean;
+  verified?: boolean;
+}
+
