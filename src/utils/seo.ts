@@ -164,6 +164,8 @@ function upsertJsonLdScript(id: string, data: Record<string, unknown>): void {
   script.textContent = JSON.stringify(data);
 }
 
+export const CANONICAL_ORIGIN = 'https://www.ceyloratravel.lk';
+
 export function applyDynamicSeo(params: {
   screen: ScreenId;
   selectedExperience: ExperienceItem | null;
@@ -173,8 +175,9 @@ export function applyDynamicSeo(params: {
 
   const { screen, selectedExperience, reviews } = params;
   const baseMeta = SCREEN_SEO[screen] || SCREEN_SEO.home;
-  const origin = window.location.origin;
-  const canonicalUrl = `${origin}${window.location.pathname}`;
+  const origin = CANONICAL_ORIGIN;
+  const normalizedPath = baseMeta.path === '/' ? '/' : baseMeta.path;
+  const canonicalUrl = `${origin}${normalizedPath}`;
 
   const pageTitle = selectedExperience
     ? `${selectedExperience.title} – Sri Lanka Tour | Ceylora Travels`
